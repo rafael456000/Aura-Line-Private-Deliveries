@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGlobal Logistics | International Delivery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .accent-color { color: #38bdf8; }
+        .btn-primary { background-color: #38bdf8; transition: 0.3s; }
+        .btn-primary:hover { background-color: #0ea5e9; transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <nav class="p-6 bg-white shadow-sm flex justify-between items-center">
+        <h1 class="text-2xl font-bold tracking-tighter text-slate-900">AURA<span class="accent-color">GLOBAL</span></h1>
+        <div class="space-x-6 hidden md:block text-slate-600 font-medium">
+            <a href="#" class="hover:text-sky-500">Shipping</a>
+            <a href="#" class="hover:text-sky-500">Global Reach</a>
+            <a href="#" class="hover:text-sky-500">Support</a>
+        </div>
+        <button class="btn-primary text-white px-6 py-2 rounded-full font-bold">Get Quote</button>
+    </nav>
+
+    <section class="gradient-bg py-20 px-6 text-center text-white">
+        <h2 class="text-4xl md:text-6xl font-extrabold mb-4">International Delivery, Simplified.</h2>
+        <p class="text-slate-400 text-lg mb-10 max-w-2xl mx-auto">Seamless logistics for a connected world. From air freight to last-mile delivery, we bridge the gap between borders.</p>
+        
+        <div class="bg-white p-2 rounded-lg shadow-2xl max-w-lg mx-auto flex flex-col md:flex-row gap-2">
+            <input id="trackInput" type="text" placeholder="Enter Reference Number..." class="flex-1 p-4 text-slate-900 outline-none rounded-md">
+            <button onclick="generateTracking()" class="btn-primary px-8 py-4 rounded-md font-bold text-white">TRACK NOW</button>
+        </div>
+        
+        <div id="trackingResult" class="hidden mt-8 p-6 bg-slate-800 rounded-lg max-w-lg mx-auto border border-slate-700 animate-pulse">
+            <p class="text-sm text-slate-400">STATUS FOR ID: <span id="displayID" class="text-white font-mono"></span></p>
+            <h3 id="statusText" class="text-xl font-bold accent-color mt-2"></h3>
+            <p class="text-xs mt-2 text-slate-500">Last updated: Just now (International Transit)</p>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto text-center">
+        <div class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <i class="fa-solid fa-plane-up text-4xl accent-color mb-4"></i>
+            <h4 class="font-bold text-xl mb-2">Air Express</h4>
+            <p class="text-gray-500">Global delivery in 3-5 business days with full customs clearance.</p>
+        </div>
+        <div class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <i class="fa-solid fa-ship text-4xl accent-color mb-4"></i>
+            <h4 class="font-bold text-xl mb-2">Ocean Freight</h4>
+            <p class="text-gray-500">Economical solutions for large-scale international shipments.</p>
+        </div>
+        <div class="p-8 bg-white rounded-2xl shadow-sm border border-gray-100">
+            <i class="fa-solid fa-shield-halved text-4xl accent-color mb-4"></i>
+            <h4 class="font-bold text-xl mb-2">Secure Handling</h4>
+            <p class="text-gray-500">High-value cargo protection with real-time GPS monitoring.</p>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-500 py-10 px-6 text-center border-t border-slate-800">
+        <p>© 2026 AuraGlobal Logistics. All Rights Reserved.</p>
+        <p class="text-xs mt-2">Support: support@auraglobal.xyz</p>
+    </footer>
+
+    <script>
+        function generateTracking() {
+            const input = document.getElementById('trackInput').value;
+            const resultBox = document.getElementById('trackingResult');
+            const displayID = document.getElementById('displayID');
+            const statusText = document.getElementById('statusText');
+
+            if(input.length < 5) {
+                alert("Please enter a valid tracking number.");
+                return;
+            }
+
+            resultBox.classList.remove('hidden');
+            displayID.innerText = input.toUpperCase();
+            
+            const statuses = ["IN TRANSIT - DEPARTED ORIGIN", "CUSTOMS CLEARANCE IN PROGRESS", "ARRIVED AT DESTINATION HUB", "OUT FOR DELIVERY"];
+            statusText.innerText = statuses[Math.floor(Math.random() * statuses.length)];
+        }
+    </script>
+
+    </body>
+</html>
